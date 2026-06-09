@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_whatsapp_ai" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.whatsapp.ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="WhatsApp AI Bot" string="WhatsApp AI Bot" name="whatsapp_ai_bot">
+                    <block title="Configuración del Bot de IA" name="wa_ai_settings">
+                        <setting id="wa_ai_enabled_setting"
+                                 string="Activar Bot de IA"
+                                 help="Habilita las respuestas automáticas con IA en canales de WhatsApp">
+                            <field name="wa_ai_enabled"/>
+                        </setting>
+
+                        <setting id="wa_ai_provider_setting"
+                                 string="Proveedor de IA"
+                                 help="Groq: gratis (https://console.groq.com/keys) | Gemini: https://aistudio.google.com/apikey"
+                                 invisible="not wa_ai_enabled">
+                            <field name="wa_ai_provider"/>
+                        </setting>
+
+                        <setting id="wa_ai_api_key_setting"
+                                 string="API Key"
+                                 help="Groq: https://console.groq.com/keys | Gemini: https://aistudio.google.com/apikey"
+                                 invisible="not wa_ai_enabled">
+                            <field name="wa_ai_api_key" password="True"/>
+                        </setting>
+
+                        <setting id="wa_ai_model_setting"
+                                 string="Modelo de IA"
+                                 help="Para Groq usar modelos Llama/Gemma. Para Gemini usar modelos Gemini."
+                                 invisible="not wa_ai_enabled">
+                            <field name="wa_ai_model"/>
+                        </setting>
+
+                        <setting id="wa_ai_system_prompt_setting"
+                                 string="Prompt del Sistema"
+                                 help="Instrucciones que recibe la IA sobre cómo comportarse y qué información tiene disponible"
+                                 invisible="not wa_ai_enabled"
+                                 class="o_setting_box_full_width">
+                            <field name="wa_ai_system_prompt" widget="text"/>
+                        </setting>
+                    </block>
+
+                    <block title="Comportamiento" name="wa_ai_behavior"
+                           invisible="not wa_ai_enabled">
+                        <setting id="wa_ai_transfer_setting"
+                                 string="Palabras clave para transferir a humano"
+                                 help="Si el cliente escribe alguna de estas palabras, el bot se desactiva y transfiere la conversación">
+                            <field name="wa_ai_transfer_keywords"/>
+                        </setting>
+
+                        <setting id="wa_ai_max_messages_setting"
+                                 string="Mensajes de contexto"
+                                 help="Cantidad de mensajes previos que se envían a la IA como contexto de la conversación">
+                            <field name="wa_ai_max_messages"/>
+                        </setting>
+
+                        <setting id="wa_ai_notify_group_setting"
+                                 string="Grupo de operadores"
+                                 help="Los miembros de este grupo reciben las notificaciones en Discuss y las actividades to-do cuando se transfiere a humano">
+                            <field name="wa_ai_notify_group_id"/>
+                        </setting>
+
+                        <setting id="wa_ai_reactivation_hours_setting"
+                                 string="Reactivar bot automáticamente"
+                                 help="Horas tras las que el bot se reactiva luego de que un agente tomó la conversación. 0 para desactivar la reactivación automática.">
+                            <field name="wa_ai_reactivation_hours"/> horas
+                        </setting>
+                    </block>
+
+                    <block title="CRM" name="wa_ai_crm"
+                           invisible="not wa_ai_enabled">
+                        <setting id="wa_ai_create_lead_setting"
+                                 string="Crear lead automáticamente"
+                                 help="Crea un lead en CRM cuando un nuevo contacto escribe por WhatsApp">
+                            <field name="wa_ai_create_lead"/>
+                        </setting>
+                    </block>
+
+                    <block title="Debug" name="wa_ai_debug">
+                        <setting id="wa_ai_debug_mode_setting"
+                                 string="Modo Debug"
+                                 help="Activa el modo debug: permite que usuarios internos interactúen con el bot y registra todos los mensajes en el Log de Mensajes (menú AI Bot → Log de Mensajes).">
+                            <field name="wa_ai_debug_mode"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

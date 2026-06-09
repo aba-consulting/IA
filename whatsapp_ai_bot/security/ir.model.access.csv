@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_whatsapp_ai_knowledge_admin,whatsapp.ai.knowledge.admin,model_whatsapp_ai_knowledge,base.group_system,1,1,1,1
+access_whatsapp_ai_knowledge_user,whatsapp.ai.knowledge.user,model_whatsapp_ai_knowledge,base.group_user,1,0,0,0
+access_whatsapp_ai_log_admin,whatsapp.ai.log.admin,model_whatsapp_ai_log,base.group_system,1,1,1,1

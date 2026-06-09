@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="whatsapp_ai_knowledge_view_tree" model="ir.ui.view">
+        <field name="name">whatsapp.ai.knowledge.tree</field>
+        <field name="model">whatsapp.ai.knowledge</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="category"/>
+                <field name="name"/>
+                <field name="content"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="whatsapp_ai_knowledge_view_form" model="ir.ui.view">
+        <field name="name">whatsapp.ai.knowledge.form</field>
+        <field name="model">whatsapp.ai.knowledge</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <separator string="Información / Respuesta"/>
+                    <field name="content" placeholder="Escribí la información detallada que la IA debe usar para este tema..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="whatsapp_ai_knowledge_action" model="ir.actions.act_window">
+        <field name="name">Base de Conocimiento IA</field>
+        <field name="res_model">whatsapp.ai.knowledge</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Agregá información para que la IA responda mejor
+            </p>
+            <p>
+                Cada entrada es un tema o pregunta frecuente con su respuesta.
+                La IA usa esta información automáticamente al responder.
+            </p>
+        </field>
+    </record>
+
+    <!-- AI Bot submenu inside WhatsApp app -->
+    <menuitem id="menu_whatsapp_ai_root"
+              name="AI Bot"
+              parent="whatsapp.whatsapp_menu_main"
+              sequence="30"/>
+    <menuitem id="menu_whatsapp_ai_knowledge"
+              name="Base de Conocimiento"
+              parent="menu_whatsapp_ai_root"
+              action="whatsapp_ai_knowledge_action"
+              sequence="10"/>
+
+    <!-- Shortcut to AI Bot settings -->
+    <record id="action_whatsapp_ai_settings" model="ir.actions.act_window">
+        <field name="name">Ajustes AI Bot</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'whatsapp_ai_bot'}</field>
+    </record>
+    <menuitem id="menu_whatsapp_ai_settings"
+              name="Ajustes"
+              parent="menu_whatsapp_ai_root"
+              action="action_whatsapp_ai_settings"
+              sequence="20"/>
+</odoo>

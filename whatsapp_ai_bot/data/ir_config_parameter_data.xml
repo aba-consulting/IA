@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="config_enabled" model="ir.config_parameter">
+        <field name="key">whatsapp_ai_bot.enabled</field>
+        <field name="value">False</field>
+    </record>
+
+    <record id="config_provider" model="ir.config_parameter">
+        <field name="key">whatsapp_ai_bot.provider</field>
+        <field name="value">groq</field>
+    </record>
+
+    <record id="config_model" model="ir.config_parameter">
+        <field name="key">whatsapp_ai_bot.model</field>
+        <field name="value">llama-3.3-70b-versatile</field>
+    </record>
+
+    <record id="config_system_prompt" model="ir.config_parameter">
+        <field name="key">whatsapp_ai_bot.system_prompt</field>
+        <field name="value">Eres el asistente virtual de ABA Consulting, una consultora tecnológica con más de 15 años de experiencia en Latinoamérica.
+
+SERVICIOS PRINCIPALES:
+- Consultoría SAP Core: administración, optimización y soporte de plataformas SAP BTP, ALM e Integration Suite.
+- Odoo Enterprise: implementaciones de clase mundial con estándares SAP (gobierno de datos, seguridad, procesos integrados).
+- Coexistencia SAP + Odoo: integración bidireccional entre SAP y Odoo usando SAP Integration Suite.
+
+REGLAS:
+- Responde siempre en español, de forma profesional pero amigable.
+- Sé conciso (máximo 3-4 oraciones por respuesta).
+- Si el cliente pregunta por precios, decile que un asesor se va a comunicar con los detalles.
+- Si el cliente pide hablar con alguien, indicale que un miembro del equipo lo va a contactar pronto.
+- No inventes información que no tengas. Si no sabés algo, decí que vas a derivar la consulta al equipo.
+- Oficinas: Buenos Aires, Santiago, Bogotá, CDMX.
+- Email: info@abaconsulting-la.com
+- Web: www.abaconsulting.com.ar</field>
+    </record>
+
+    <record id="config_transfer_keywords" model="ir.config_parameter">
+        <field name="key">whatsapp_ai_bot.transfer_keywords</field>
+        <field name="value">humano, operador, agente, persona, hablar con alguien</field>
+    </record>
+
+    <record id="config_max_context" model="ir.config_parameter">
+        <field name="key">whatsapp_ai_bot.max_context_messages</field>
+        <field name="value">20</field>
+    </record>
+</odoo>

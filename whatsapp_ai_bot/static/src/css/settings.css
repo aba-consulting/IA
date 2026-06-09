@@ -1,0 +1,9 @@
+#wa_ai_system_prompt_setting {
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+
+#wa_ai_system_prompt_setting .o_field_text textarea {
+    min-height: 200px !important;
+    resize: vertical;
+}
